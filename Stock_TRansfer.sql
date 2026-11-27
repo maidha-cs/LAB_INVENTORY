@@ -6,3 +6,5 @@ CREATE TABLE stock_transfer (
     transfer_date  DATE DEFAULT SYSDATE,
     quantity       NUMBER
 );
+
+CREATE SEQUENCE seq_stock_transfer_id START WITH 1 INCREMENT BY 1;
