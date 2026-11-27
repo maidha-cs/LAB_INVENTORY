@@ -5,3 +5,4 @@ CREATE TABLE stock_batch (
     supplier_name  VARCHAR2(100),
     total_cost     NUMBER(10, 2)
 );
+CREATE SEQUENCE seq_batch_id START WITH 1 INCREMENT BY 1;
