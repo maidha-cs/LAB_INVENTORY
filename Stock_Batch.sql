@@ -35,3 +35,17 @@ BEGIN
     RETURNING STOCK_BATCH_ID INTO p_stock_batch_id;
 END sp_add_stock_batch_item;
 /
+-- check test 
+DECLARE
+    v_new_id NUMBER;
+BEGIN
+    sp_add_stock_batch_item(
+        p_batch_number   => 'BATCH-001',
+        p_supplier_name  => 'Tech Supply',
+        p_total_cost     => 1500.50,
+        p_purchase_date  => SYSDATE,
+        p_stock_batch_id => v_new_id
+    );
+    DBMS_OUTPUT.PUT_LINE('New Batch ID: ' || v_new_id);
+END;
+/
