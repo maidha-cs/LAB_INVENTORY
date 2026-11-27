@@ -5,3 +5,4 @@ CREATE TABLE LOCATION(
     BUILDING VARCHAR2 (40),
     FLOOR VARCHAR2 (50)
     );
+CREATE SEQUENCE seq_location_id START WITH 1 INCREMENT BY 1;   mein naa ya quey chalaii
