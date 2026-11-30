@@ -48,6 +48,15 @@ INSERT INTO STATUS (
     NULL,
     'Missing status name test'
 );
+-- Agar Status_name Null ho tu
+DECLARE
+    v_id NUMBER;
+BEGIN
+    sp_add_status(NULL, 'Null test', v_id);
+    DBMS_OUTPUT.PUT_LINE('Inserted ID: ' || v_id);
+END;
+/
+
 
 -- sari rows nazar ayaa
 SELECT * FROM STATUS ORDER BY STATUS_ID;

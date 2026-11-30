@@ -24,25 +24,14 @@ CREATE SEQUENCE seq_status_id
     p_status_id   OUT NUMBER
 ) AS
     v_status_name VARCHAR2(100);
-    v_dup_count   NUMBER;
 BEGIN
-    -- 1. Status name trim fi validate gochuu
+    -- 1. Status name trim aur empty check
     v_status_name := TRIM(p_status_name);
     IF v_status_name IS NULL THEN
         RAISE_APPLICATION_ERROR(-20050, 'Status name cannot be empty.');
     END IF;
 
-    -- 2. Duplicate status checking (case-insensitive)
-    SELECT COUNT(*)
-    INTO v_dup_count
-    FROM STATUS
-    WHERE UPPER(TRIM(STATUS_NAME)) = UPPER(v_status_name);
-
-    IF v_dup_count > 0 THEN
-        RAISE_APPLICATION_ERROR(-20051, 'Status already exists.');
-    END IF;
-
-    -- 3. Row insert gochuu fi sequence irraa ID auto-generate gochuu
+    -- 2. Row insert aur sequence se ID auto-generate
     INSERT INTO STATUS (
         STATUS_ID,
         STATUS_NAME,
