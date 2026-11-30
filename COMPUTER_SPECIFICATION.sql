@@ -5,3 +5,5 @@ CREATE TABLE computer_specification (
     processor                 VARCHAR2(100),
     storage_size              VARCHAR2(50)
 );
+
+CREATE SEQUENCE seq_spec_id START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;

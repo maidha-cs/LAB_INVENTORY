@@ -6,3 +6,6 @@ CREATE TABLE status (
 INSERT ALL 
     INTO status (status_id, status_name) VALUES (1, 'Working')
     INTO status (status_id, status_name) VALUES (2, 'Under Repair')
+
+
+    CREATE SEQUENCE seq_status_id START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;
