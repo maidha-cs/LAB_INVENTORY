@@ -9,15 +9,13 @@ INSERT INTO STATUS (
     'Device is active and ready for lab use'
 );
 -- Agar desc Null ho 
-INSERT INTO STATUS (
-    STATUS_ID,
-    STATUS_NAME,
-    DESCRIPTION
-) VALUES (
-    seq_status_id.NEXTVAL,
-    NULL,
-    'Missing status name test'
-);
+DECLARE
+    v_id NUMBER;
+BEGIN
+    sp_add_status('Spare', NULL, v_id);
+    DBMS_OUTPUT.PUT_LINE('Inserted ID: ' || v_id);
+END;
+/
   -- Agar space a jya chaha LEFT YA RIGHT ho
   INSERT INTO STATUS (
     STATUS_ID,
