@@ -11,7 +11,7 @@ CREATE SEQUENCE seq_stock_transfer_id START WITH 1 INCREMENT BY 1;
  
  --Prodecure 
 
- CREATE OR REPLACE PROCEDURE sp_add_stock_transfer (
+CREATE OR REPLACE PROCEDURE sp_add_stock_transfer (
     p_item_id       IN  NUMBER,
     p_from_location IN  VARCHAR2,
     p_to_location   IN  VARCHAR2,
@@ -20,35 +20,29 @@ CREATE SEQUENCE seq_stock_transfer_id START WITH 1 INCREMENT BY 1;
     p_transfer_id   OUT NUMBER
 ) AS
 BEGIN
-    IF p_item_id IS NULL THEN
-        RAISE_APPLICATION_ERROR(-20001, 'Item ID cannot be null.');
-    END IF;
-
-    IF p_from_location IS NULL OR p_to_location IS NULL THEN
-        RAISE_APPLICATION_ERROR(-20002, 'From and To locations are required.');
-    END IF;
-
-    IF p_quantity IS NULL OR p_quantity <= 0 THEN
-        RAISE_APPLICATION_ERROR(-20003, 'Quantity must be greater than zero.');
-    END IF;
-
-    INSERT INTO stock_transfer (
-        transfer_id,
-        item_id,
-        from_location,
-        to_location,
-        transfer_date,
-        quantity
+    -- 1. Pehla Kaam: Transfer Log Record Karo
+    INSERT INTO STOCK_TRANSFER (
+        TRANSFER_ID,
+        ITEM_ID,
+        FROM_LOCATION,
+        TO_LOCATION,
+        QUANTITY,
+        TRANSFER_DATE
     ) VALUES (
         seq_stock_transfer_id.NEXTVAL,
         p_item_id,
-        TRIM(p_from_location),
-        TRIM(p_to_location),
-        NVL(p_transfer_date, SYSDATE),
-        p_quantity
+        p_from_location,
+        p_to_location,
+        p_quantity,
+        NVL(p_transfer_date, SYSDATE)
     )
-    RETURNING transfer_id INTO p_transfer_id;
+    RETURNING TRANSFER_ID INTO p_transfer_id;
+
+    -- 2. Doosra Kaam (Jo Trigger Karta): Master Table Mein Update
+    -- (Jaise Item Condition ya Location status change kar dena)
+    UPDATE STOCK_BATCH_ITEM
+    SET ITEM_CONDITION = 'Transferred to ' || p_to_location
+    WHERE ITEM_ID = p_item_id;
+
 END sp_add_stock_transfer;
 /
-
-
