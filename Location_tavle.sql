@@ -47,3 +47,46 @@ BEGIN
     VALUES (seq_location_id.NEXTVAL, 'Lab B', 'Lab', 'Block A', '2nd');
 END;
 / 
+
+-- procedure 
+CREATE OR REPLACE PROCEDURE sp_add_location (
+    p_location_name IN  VARCHAR2,
+    p_description   IN  VARCHAR2 DEFAULT NULL,
+    p_location_id   OUT NUMBER
+) AS
+    v_location_name VARCHAR2(150);
+    v_description   VARCHAR2(300);
+    v_dup_count     NUMBER;
+BEGIN
+    -- 1. Location name ko trim aur validate karein
+    v_location_name := TRIM(p_location_name);
+    IF v_location_name IS NULL THEN
+        RAISE_APPLICATION_ERROR(-20030, 'Location name cannot be empty.');
+    END IF;
+
+    -- 2. Duplicate location name check (case-insensitive)
+    SELECT COUNT(*)
+    INTO v_dup_count
+    FROM LOCATION
+    WHERE UPPER(TRIM(LOCATION_NAME)) = UPPER(v_location_name);
+
+    IF v_dup_count > 0 THEN
+        RAISE_APPLICATION_ERROR(-20031, 'Location already exists.');
+    END IF;
+
+    -- 3. Optional description ko trim karein
+    v_description := TRIM(p_description);
+
+    -- 4. Row insert karein aur nayi LOCATION_ID wapas lein
+    INSERT INTO LOCATION (
+        LOCATION_ID,
+        LOCATION_NAME,
+        DESCRIPTION
+    ) VALUES (
+        seq_location_id.NEXTVAL,
+        v_location_name,
+        v_description
+    )
+    RETURNING LOCATION_ID INTO p_location_id;
+END sp_add_location;
+/
