@@ -9,3 +9,11 @@ INSERT ALL
 
 
     CREATE SEQUENCE seq_status_id START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;
+--- pahlaa sa data insert thaa us liyaa drop kiya seq id 
+    DROP SEQUENCE seq_status_id;
+-- aab yanhaa seq 3 sa start huwaa haii 
+CREATE SEQUENCE seq_status_id
+    START WITH 3
+    INCREMENT BY 1
+    NOCACHE
+    NOCYCLE;
