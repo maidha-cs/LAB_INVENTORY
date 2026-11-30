@@ -8,3 +8,4 @@ CREATE TABLE computer (
     status_id         NUMBER REFERENCES status (status_id),
     stock_batch_id    NUMBER REFERENCES stock_batch (stock_batch_id)
 );
+CREATE SEQUENCE seq_computer_id START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;

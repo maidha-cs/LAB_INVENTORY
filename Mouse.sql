@@ -5,3 +5,5 @@ CREATE TABLE mouse (
     status_id      NUMBER REFERENCES status (status_id),
     ALTER TABLE MOUSE ADD computer_id NUMBER REFERENCES computer(computer_id);
 );
+
+CREATE SEQUENCE seq_mouse_id START WITH 1 INCREMENT BY 1 NOCACHE NOCYCLE;
